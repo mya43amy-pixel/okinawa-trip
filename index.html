@@ -51,7 +51,7 @@
         .type-toggle .active-income { background: #5B8A8A; color: white; }
         .type-toggle .active-expense { background: var(--blue-main); color: white; }
 
-        .bill-card { transition: all 0.2s; border-left: 4px solid transparent; }
+        .bill-card { transition: all 0.2s; border-left: 4px solid transparent; min-height: 76px; }
         .drag-handle { cursor: grab; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
         .tabular-nums { font-variant-numeric: tabular-nums; }
 
@@ -159,9 +159,9 @@
                     </button>
                 </div>
 
-                <draggable v-model="walletList" item-key="id" handle=".drag-handle" :delay="450" :delay-on-touch-only="true" :touch-start-threshold="8" @end="saveOrder('wallet')" class="space-y-3">
+                <draggable v-model="walletList" item-key="id" handle=".drag-handle" :delay="450" :delay-on-touch-only="true" :touch-start-threshold="8" @end="saveOrder('wallet')" class="space-y-3.5">
                     <template #item="{element}">
-                        <div @click="openWalletModal(element)" class="bill-card bg-white px-3.5 py-3.5 rounded-2xl border border-slate-100/80 shadow-[0_2px_10px_rgba(75,99,120,0.06)] flex items-center gap-3">
+                        <div @click="openWalletModal(element)" class="bill-card bg-white px-3.5 py-4 rounded-2xl border border-slate-100/80 shadow-[0_2px_10px_rgba(75,99,120,0.06)] flex items-center gap-3">
                             <div class="drag-handle w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0" 
                                  :class="element.type === '收入' ? 'bg-amber-50/90 text-amber-600' : 'bg-slate-100/90 text-[#5D778E]'">
                                 <i class="text-xs" :class="element.type === '收入' ? 'fas fa-hand-holding-usd' : getCategoryIcon(element.category)"></i>
@@ -170,9 +170,9 @@
                             <div class="flex-1 min-w-0">
                                 <div class="flex justify-between items-center gap-2.5">
                                     <div class="min-w-0 flex-1">
-                                        <h4 class="font-bold text-slate-800 text-sm leading-snug break-words">{{element.name}}</h4>
-                                        <div class="flex items-center gap-2 mt-1 min-w-0">
-                                            <span v-if="element.method === '刷卡'" class="text-[11px] text-slate-500 font-semibold shrink-0">{{element.payer || memberList[0] || 'P'}}</span>
+                                        <h4 class="font-bold text-slate-800 text-sm leading-relaxed break-words">{{element.name}}</h4>
+                                        <div class="flex items-center gap-2 mt-2 min-w-0">
+                                            <span class="text-[11px] text-slate-500 font-semibold shrink-0">{{element.payer || '共同'}}</span>
                                             <span v-if="element.memo" class="text-[11px] text-slate-400 truncate font-normal">{{element.memo}}</span>
                                         </div>
                                     </div>
@@ -181,7 +181,7 @@
                                             <span class="text-[10px] mr-0.5 text-slate-400 font-medium">{{element.method === '刷卡' ? '💳' : '💰'}}</span>
                                             {{element.type === '收入' ? '+' : '-'}} {{element.currency === 'TWD' ? 'NT$' : '¥'}}{{formatNum(element.amount)}}
                                         </p>
-                                        <p v-if="element.currency !== 'TWD'" class="text-[11px] text-slate-400 font-medium mt-1.5 tabular-nums whitespace-nowrap">NT$ {{formatNum(getTWD(element))}}</p>
+                                        <p v-if="element.currency !== 'TWD'" class="text-[11px] text-slate-400 font-medium mt-2 tabular-nums whitespace-nowrap">NT$ {{formatNum(getTWD(element))}}</p>
                                     </div>
                                 </div>
                             </div>
@@ -312,7 +312,7 @@
 
         <div v-if="modals.wallet" class="fixed inset-0 bg-black/60 z-[60] flex items-end">
             <div class="bg-white w-full rounded-t-[40px] p-8 pb-12 overflow-y-auto max-h-[90vh]">
-                <div class="flex justify-between mb-8"><h3 class="text-xl font-black text-slate-800">記帳 💰</h3><button @click="modals.wallet = false" class="text-slate-400"><i class="fas fa-times"></i></button></div>
+                <div class="flex justify-between mb-6"><h3 class="text-xl font-black text-slate-800">記帳 💰</h3><button @click="modals.wallet = false" class="text-slate-400"><i class="fas fa-times"></i></button></div>
                 <div class="space-y-4">
                     <div class="type-toggle">
                         <button @click="form.wallet.type = '支出'" :class="form.wallet.type === '支出' ? 'active-expense' : 'text-slate-500'">支出</button>
@@ -329,11 +329,19 @@
                             <option v-for="c in (form.wallet.type === '收入' ? ['換錢', '退稅', '其他'] : ['食物', '購物', '交通', '住宿', '其他'])" :key="c" :value="c">{{c}}</option>
                         </select>
                     </div>
-                    <div v-if="form.wallet.method === '刷卡'">
-                        <label class="block text-xs font-black text-slate-500 mb-2">刷卡人成員</label>
-                        <select v-model="form.wallet.payer" class="input-round text-xs font-bold">
-                            <option v-for="m in memberList" :key="m" :value="m">👤 {{m}}</option>
-                        </select>
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="text-xs font-black text-slate-500">旅伴歸屬</label>
+                            <button type="button" @click="openMemberModal" class="text-[11px] font-bold text-[#5D778E]">編輯成員</button>
+                        </div>
+                        <div class="flex flex-wrap gap-2 bg-[#f6f8fa] p-2.5 rounded-2xl border border-[#dde5ec]">
+                            <button type="button" v-for="m in walletMemberOptions" :key="m"
+                                    @click="form.wallet.payer = m"
+                                    :class="(form.wallet.payer || '共同') === m ? 'bg-[#5D778E] text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200/80'"
+                                    class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all">
+                                {{m}}
+                            </button>
+                        </div>
                     </div>
                     <div>
                         <label class="block text-xs font-black text-slate-500 mb-2">類型</label>
@@ -351,7 +359,7 @@
         <div v-if="modals.member" class="fixed inset-0 bg-black/60 z-[70] flex items-center justify-center p-6">
             <div class="bg-white w-full rounded-[35px] p-7 shadow-2xl">
                 <h3 class="text-lg font-black text-center mb-2 text-slate-800">編輯旅伴 👥</h3>
-                <p class="text-[11px] text-slate-500 text-center mb-4">用逗號分隔，總表與下拉選單會照順序顯示</p>
+                <p class="text-[11px] text-slate-500 text-center mb-4">用逗號分隔，總表與快選會照順序顯示</p>
                 <input v-model="tempMembers" placeholder="例如：共同, P, C" class="input-round text-center font-bold">
                 <div class="flex gap-3 mt-6">
                     <button @click="modals.member = false" class="flex-1 py-3.5 bg-slate-100 text-slate-600 rounded-2xl font-bold">取消</button>
@@ -445,7 +453,7 @@
                     collapsedCats: ['美妝', '伴手禮', '服飾', '食物', '其他'], 
                     form: {
                         plan: { time: '09:00', place: '', note: '', transitType: '', transitTime: '', transitUnit: 'm', stayTime: '', stayUnit: 'm', mapUrl: '' },
-                        wallet: { type: '支出', amount: '', currency: 'JPY', name: '', method: '現金', category: '食物', tag: '實際支出', payer: 'P', memo: '', rate: 0 },
+                        wallet: { type: '支出', amount: '', currency: 'JPY', name: '', method: '現金', category: '食物', tag: '實際支出', payer: '共同', memo: '', rate: 0 },
                         shop: { name: '', category: '美妝', image: '', memo: '', checked: false },
                         memo: { text: '', link: '', image: '' }
                     },
@@ -472,6 +480,11 @@
                     if (Array.isArray(raw) && raw.length) return raw.map(s => String(s).trim()).filter(Boolean);
                     if (typeof raw === 'string' && raw.trim()) return raw.split(/[,，]/).map(s => s.trim()).filter(Boolean);
                     return ['共同', 'P', 'C'];
+                },
+                walletMemberOptions() {
+                    const list = [...this.memberList];
+                    if (!list.includes('共同')) list.unshift('共同');
+                    return list;
                 },
                 currentPlanList() {
                     return Object.entries(this.dbData.planList || {}).map(([id, val]) => ({ id, ...val }))
@@ -522,13 +535,12 @@
                 preTripSpentTWD() { return this.walletList.filter(i => i.tag === '行前支出' && i.type === '支出').reduce((a,c) => a + this.getTWD(c), 0); },
                 memberStats() {
                     const list = this.memberList;
-                    const first = list[0] || 'P';
-                    const cardItems = this.walletList.filter(
-                        i => i.type === '支出' && i.method === '刷卡' && i.tag !== '行前支出'
+                    const items = this.walletList.filter(
+                        i => i.type === '支出' && i.tag !== '行前支出'
                     );
                     return list.map(name => {
-                        const matched = cardItems.filter(i => {
-                            const p = (i.payer && String(i.payer).trim()) || (list.includes('P') ? 'P' : first);
+                        const matched = items.filter(i => {
+                            const p = (i.payer && String(i.payer).trim()) || '共同';
                             return p === name;
                         });
                         return {
@@ -595,7 +607,7 @@
                 toggleTransport(t) { let arr = this.getTransitArray(this.form.plan.transitType); if(arr.includes(t)) arr = arr.filter(i => i !== t); else arr.push(t); this.form.plan.transitType = arr.join(','); },
                 
                 openWalletModal(item = null) {
-                    const defaultPayer = this.memberList.includes('P') ? 'P' : (this.memberList[0] || 'P');
+                    const defaultPayer = this.walletMemberOptions.includes('共同') ? '共同' : (this.walletMemberOptions[0] || '共同');
                     this.form.wallet = item
                         ? { payer: defaultPayer, ...item }
                         : { type: '支出', amount: '', currency: 'JPY', name: '', method: '現金', category: '食物', tag: '實際支出', payer: defaultPayer, memo: '', rate: 0 };
