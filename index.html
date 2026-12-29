@@ -52,7 +52,7 @@
         .type-toggle .active-expense { background: var(--blue-main); color: white; }
 
         .bill-card { transition: all 0.2s; border-left: 4px solid transparent; }
-        .drag-handle { cursor: grab; }
+        .drag-handle { cursor: grab; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
         .tabular-nums { font-variant-numeric: tabular-nums; }
 
         .checked-overlay {
@@ -159,21 +159,20 @@
                     </button>
                 </div>
 
-                <draggable v-model="walletList" item-key="id" handle=".drag-handle" @end="saveOrder('wallet')" class="space-y-3">
+                <draggable v-model="walletList" item-key="id" handle=".drag-handle" :delay="450" :delay-on-touch-only="true" :touch-start-threshold="8" @end="saveOrder('wallet')" class="space-y-3">
                     <template #item="{element}">
-                        <div @click="openWalletModal(element)" class="bill-card bg-white px-4 py-3.5 rounded-2xl border border-slate-100/80 shadow-[0_2px_10px_rgba(75,99,120,0.06)] flex items-center gap-3.5">
-                            <div class="drag-handle w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" 
+                        <div @click="openWalletModal(element)" class="bill-card bg-white px-3.5 py-3.5 rounded-2xl border border-slate-100/80 shadow-[0_2px_10px_rgba(75,99,120,0.06)] flex items-center gap-3">
+                            <div class="drag-handle w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0" 
                                  :class="element.type === '收入' ? 'bg-amber-50/90 text-amber-600' : 'bg-slate-100/90 text-[#5D778E]'">
-                                <i :class="element.type === '收入' ? 'fas fa-hand-holding-usd' : getCategoryIcon(element.category)"></i>
+                                <i class="text-xs" :class="element.type === '收入' ? 'fas fa-hand-holding-usd' : getCategoryIcon(element.category)"></i>
                             </div>
                             
                             <div class="flex-1 min-w-0">
-                                <div class="flex justify-between items-start gap-3">
+                                <div class="flex justify-between items-center gap-2.5">
                                     <div class="min-w-0 flex-1">
                                         <h4 class="font-bold text-slate-800 text-sm leading-snug break-words">{{element.name}}</h4>
-                                        <div class="flex items-center gap-2 mt-1.5 min-w-0">
+                                        <div class="flex items-center gap-2 mt-1 min-w-0">
                                             <span v-if="element.method === '刷卡'" class="text-[11px] text-slate-500 font-semibold shrink-0">{{element.payer || memberList[0] || 'P'}}</span>
-                                            <span v-if="element.tag === '行前支出'" class="text-[10px] text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded font-medium shrink-0">行前</span>
                                             <span v-if="element.memo" class="text-[11px] text-slate-400 truncate font-normal">{{element.memo}}</span>
                                         </div>
                                     </div>
@@ -182,7 +181,7 @@
                                             <span class="text-[10px] mr-0.5 text-slate-400 font-medium">{{element.method === '刷卡' ? '💳' : '💰'}}</span>
                                             {{element.type === '收入' ? '+' : '-'}} {{element.currency === 'TWD' ? 'NT$' : '¥'}}{{formatNum(element.amount)}}
                                         </p>
-                                        <p class="text-[11px] text-slate-400 font-medium mt-1.5 tabular-nums whitespace-nowrap">NT$ {{formatNum(getTWD(element))}}</p>
+                                        <p v-if="element.currency !== 'TWD'" class="text-[11px] text-slate-400 font-medium mt-1.5 tabular-nums whitespace-nowrap">NT$ {{formatNum(getTWD(element))}}</p>
                                     </div>
                                 </div>
                             </div>
