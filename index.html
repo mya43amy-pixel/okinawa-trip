@@ -35,14 +35,14 @@
             background-color: var(--bg-gray); 
             color: #2B3642;
             -webkit-tap-highlight-color: transparent; 
-            letter-spacing: 0.03em; 
+            letter-spacing: 0.04em; 
         }
         .pink-theme { background-color: var(--blue-main); }
         .pink-text { color: var(--blue-main); }
         .active-tab { color: var(--blue-main) !important; font-weight: bold; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .input-round { border-radius: 12px; border: 1px solid #dde5ec; padding: 12px; outline: none; background: #f6f8fa; width: 100%; font-size: 14px; color: #2B3642; }
-        .card-pop { border-radius: 18px; background: white; box-shadow: 0 4px 14px rgba(75, 99, 120, 0.08); position: relative; overflow: hidden; }
+        .card-pop { border-radius: 22px; background: white; box-shadow: 0 6px 18px rgba(75, 99, 120, 0.075); position: relative; overflow: hidden; }
         .summary-box { background-color: #E8EEF3; border: 1px solid #DCE5EC; }
         [v-cloak] { display: none; }
         
@@ -85,38 +85,38 @@
             </div>
         </header>
 
-        <main class="px-4 py-4" id="main-area">
-            <div v-if="activeTab === 'plan'" class="space-y-2.5">
-                <div @click="openSummaryModal" class="summary-box w-full py-3 px-4 rounded-2xl text-center cursor-pointer">
-                    <p class="text-[#4F6579] font-semibold text-[13px] tracking-[0.08em]">{{ dailySummaries[selectedDay] || '點擊編輯今日大綱...' }}</p>
+        <main class="p-5" id="main-area">
+            <div v-if="activeTab === 'plan'" class="space-y-4">
+                <div @click="openSummaryModal" class="summary-box w-full py-3.5 px-5 rounded-2xl text-center cursor-pointer mb-1">
+                    <p class="text-[#4F6579] font-semibold text-[13.5px] tracking-[0.12em]">{{ dailySummaries[selectedDay] || '點擊編輯今日大綱...' }}</p>
                 </div>
 
                 <div v-for="(item, index) in currentPlanList" :key="index">
-                    <div v-if="item.transitTime" class="flex items-center gap-1.5 pl-3 py-1.5 text-[12px] text-[#6A7B8C] font-semibold">
+                    <div v-if="item.transitTime" class="flex items-center gap-2 pl-3.5 pt-1 pb-3 text-[12.5px] text-[#6A7B8C] font-semibold tracking-[0.04em]">
                         <span class="flex items-center gap-1 text-[#7D8E9F]">
                             <i v-for="t in getTransitArray(item.transitType)" :key="t" :class="getTransitIcon(t)"></i>
                         </span>
                         <span class="tabular-nums">{{item.transitTime}}{{item.transitUnit}}</span>
                     </div>
 
-                    <div @click="openEditModal(item, index)" class="px-4 py-3.5 card-pop border border-slate-100/90 cursor-pointer">
+                    <div @click="openEditModal(item, index)" class="px-5 py-[18px] card-pop border border-slate-100/90 cursor-pointer">
                         <div class="flex items-center justify-between gap-2">
-                            <div class="flex items-center gap-2">
-                                <span class="text-[11.5px] font-bold px-2 py-0.5 bg-[#EEF2F6] text-[#536A7E] rounded-md tabular-nums">{{item.time}}</span>
-                                <a v-if="item.mapUrl" :href="item.mapUrl" target="_blank" @click.stop class="w-6 h-6 flex items-center justify-center bg-[#EEF2F6] rounded-full text-[10.5px] text-[#5D778E]"><i class="fas fa-link"></i></a>
+                            <div class="flex items-center gap-2.5">
+                                <span class="text-[12px] font-bold px-2.5 py-1 bg-[#EEF2F6] text-[#536A7E] rounded-md tabular-nums tracking-[0.04em]">{{item.time}}</span>
+                                <a v-if="item.mapUrl" :href="item.mapUrl" target="_blank" @click.stop class="w-7 h-7 flex items-center justify-center bg-[#EEF2F6] rounded-full text-[11px] text-[#5D778E]"><i class="fas fa-link"></i></a>
                             </div>
-                            <div v-if="item.stayTime" class="text-[10.5px] bg-[#F4F6F9] px-2 py-0.5 rounded-md text-[#7B8B9A] font-medium tabular-nums shrink-0">
-                                <i class="far fa-clock mr-1 text-[9.5px]"></i>停留 {{item.stayTime}}{{item.stayUnit}}
+                            <div v-if="item.stayTime" class="text-[11px] bg-[#F4F6F9] px-2.5 py-1 rounded-md text-[#7B8B9A] font-medium tabular-nums shrink-0">
+                                <i class="far fa-clock mr-1 text-[10px]"></i>停留 {{item.stayTime}}{{item.stayUnit}}
                             </div>
                         </div>
 
-                        <h3 class="text-[15.5px] font-bold text-[#222E3A] mt-2 leading-[1.35]">{{item.place}}</h3>
-                        <p v-if="item.note" class="text-[12.5px] font-normal text-[#637484] mt-1 whitespace-pre-wrap leading-[1.45]">{{item.note}}</p>
+                        <h3 class="text-[16px] font-bold text-[#222E3A] mt-3 leading-[1.45] tracking-[0.04em]">{{item.place}}</h3>
+                        <p v-if="item.note" class="text-[13px] font-normal text-[#637484] mt-1.5 whitespace-pre-wrap leading-[1.72] tracking-[0.03em]">{{item.note}}</p>
                     </div>
                 </div>
 
-                <button @click="openAddModal" class="w-full py-3.5 mt-2 border-2 border-dashed border-slate-300/80 rounded-[22px] text-slate-500 font-bold text-sm">+ 新增行程</button>
-                <div class="text-center pt-5">
+                <button @click="openAddModal" class="w-full py-4 mt-2 border-2 border-dashed border-slate-300/80 rounded-[24px] text-slate-500 font-bold">+ 新增行程</button>
+                <div class="text-center pt-6">
                     <button @click="exportImage" class="text-[10px] text-slate-400 font-bold tracking-widest uppercase"><i class="fas fa-download mr-1"></i>匯出今日行程圖片</button>
                 </div>
             </div>
