@@ -25,31 +25,31 @@
 
     <style>
         :root { 
-            --purple-main: #6E637D;
-            --purple-dark: #574D66;
-            --purple-soft: #9E93AE;
-            --bg-gray: #F4F2F7; 
+            --blue-main: #93939B; 
+            --blue-dark: #74747C;
+            --blue-light: #E8E8EC; 
+            --bg-gray: #F4F4F6; 
         }
         body { 
             font-family: 'PingFang TC', 'Microsoft JhengHei', sans-serif; 
             background-color: var(--bg-gray); 
-            color: #2E2B36;
+            color: #2E3036;
             -webkit-tap-highlight-color: transparent; 
-            letter-spacing: 0.03em; 
+            letter-spacing: 0.04em; 
         }
-        .pink-theme { background-color: var(--purple-main); }
-        .pink-text { color: var(--purple-main); }
-        .active-tab { color: var(--purple-main) !important; font-weight: bold; }
+        .pink-theme { background-color: var(--blue-main); }
+        .pink-text { color: var(--blue-main); }
+        .active-tab { color: var(--blue-main) !important; font-weight: bold; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
-        .input-round { border-radius: 12px; border: 1px solid #dfd9e8; padding: 12px; outline: none; background: #f7f5fa; width: 100%; font-size: 14px; color: #2E2B36; }
-        .card-pop { border-radius: 18px; background: white; box-shadow: 0 4px 14px rgba(87, 77, 102, 0.08); position: relative; overflow: hidden; }
-        .summary-box { background-color: #EAE5F0; border: 1px solid #DCD5E6; }
+        .input-round { border-radius: 12px; border: 1px solid #e2e2e7; padding: 12px; outline: none; background: #f8f8fa; width: 100%; font-size: 14px; color: #2E3036; }
+        .card-pop { border-radius: 22px; background: white; box-shadow: 0 6px 18px rgba(75, 77, 86, 0.065); position: relative; overflow: hidden; }
+        .summary-box { background-color: #EAEAEF; border: 1px solid #DFDFE5; }
         [v-cloak] { display: none; }
         
-        .type-toggle { display: flex; background: #ebe6f2; border-radius: 12px; padding: 4px; gap: 4px; }
+        .type-toggle { display: flex; background: #ececef; border-radius: 12px; padding: 4px; gap: 4px; }
         .type-toggle button { flex: 1; padding: 8px; border-radius: 10px; font-size: 12px; font-weight: bold; transition: 0.3s; }
-        .type-toggle .active-income { background: #6A8885; color: white; }
-        .type-toggle .active-expense { background: var(--purple-main); color: white; }
+        .type-toggle .active-income { background: #8FA3A3; color: white; }
+        .type-toggle .active-expense { background: var(--blue-main); color: white; }
 
         .bill-card { transition: all 0.2s; border-left: 4px solid transparent; min-height: 76px; }
         .drag-handle { cursor: grab; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
@@ -71,10 +71,10 @@
     </style>
 </head>
 <body>
-    <div id="app" v-cloak class="max-w-md mx-auto min-h-screen pb-28 relative bg-[#f6f4f9] shadow-2xl">
+    <div id="app" v-cloak class="max-w-md mx-auto min-h-screen pb-28 relative bg-[#f5f5f7] shadow-2xl">
         
         <header id="header-area" class="pink-theme pt-12 pb-4 px-4 text-white rounded-b-[35px] shadow-lg">
-            <h1 class="text-center text-base font-black tracking-[0.3em] mb-4">2027 OKINAWA 🌊</h1>
+            <h1 class="text-center text-base font-black tracking-[0.3em] mb-4">2027 OKINAWA</h1>
             <div class="flex justify-center items-center gap-2 overflow-x-auto no-scrollbar px-1">
                 <div v-for="(d, i) in dateConfig" :key="i" @click="selectedDay = i" 
                      :class="selectedDay === i ? 'bg-white pink-text shadow-md' : 'bg-white/20 text-white'" 
@@ -85,44 +85,44 @@
             </div>
         </header>
 
-        <main class="px-4 py-4" id="main-area">
-            <div v-if="activeTab === 'plan'" class="space-y-2.5">
-                <div @click="openSummaryModal" class="summary-box w-full py-3 px-4 rounded-2xl text-center cursor-pointer">
-                    <p class="text-[#564D66] font-semibold text-[13px] tracking-[0.08em]">{{ dailySummaries[selectedDay] || '點擊編輯今日大綱...' }}</p>
+        <main class="p-5" id="main-area">
+            <div v-if="activeTab === 'plan'" class="space-y-4">
+                <div @click="openSummaryModal" class="summary-box w-full py-3.5 px-5 rounded-2xl text-center cursor-pointer mb-1">
+                    <p class="text-[#5E5E66] font-semibold text-[13.5px] tracking-[0.12em]">{{ dailySummaries[selectedDay] || '點擊編輯今日大綱...' }}</p>
                 </div>
 
                 <div v-for="(item, index) in currentPlanList" :key="index">
-                    <div v-if="item.transitTime" class="flex items-center gap-1.5 pl-3 py-1.5 text-[12px] text-[#756C85] font-semibold">
-                        <span class="flex items-center gap-1 text-[#898099]">
+                    <div v-if="item.transitTime" class="flex items-center gap-2 pl-3.5 pt-1 pb-3 text-[12.5px] text-[#7B7B84] font-semibold tracking-[0.04em]">
+                        <span class="flex items-center gap-1 text-[#8F8F98]">
                             <i v-for="t in getTransitArray(item.transitType)" :key="t" :class="getTransitIcon(t)"></i>
                         </span>
                         <span class="tabular-nums">{{item.transitTime}}{{item.transitUnit}}</span>
                     </div>
 
-                    <div @click="openEditModal(item, index)" class="px-4 py-3.5 card-pop border border-[#ECE7F2] cursor-pointer">
+                    <div @click="openEditModal(item, index)" class="px-5 py-[18px] card-pop border border-[#ECECEF] cursor-pointer">
                         <div class="flex items-center justify-between gap-2">
-                            <div class="flex items-center gap-2">
-                                <span class="text-[11.5px] font-bold px-2 py-0.5 bg-[#EFEBF5] text-[#5B516B] rounded-md tabular-nums">{{item.time}}</span>
-                                <a v-if="item.mapUrl" :href="item.mapUrl" target="_blank" @click.stop class="w-6 h-6 flex items-center justify-center bg-[#EFEBF5] rounded-full text-[10.5px] text-[#6E637D]"><i class="fas fa-link"></i></a>
+                            <div class="flex items-center gap-2.5">
+                                <span class="text-[12px] font-bold px-2.5 py-1 bg-[#EFEFF2] text-[#66666E] rounded-md tabular-nums tracking-[0.04em]">{{item.time}}</span>
+                                <a v-if="item.mapUrl" :href="item.mapUrl" target="_blank" @click.stop class="w-7 h-7 flex items-center justify-center bg-[#EFEFF2] rounded-full text-[11px] text-[#7E7E87]"><i class="fas fa-link"></i></a>
                             </div>
-                            <div v-if="item.stayTime" class="text-[9.5px] bg-[#F7F5FA] px-1.5 py-0.5 rounded text-[#9A91A8]/85 font-normal tabular-nums shrink-0">
-                                <i class="far fa-clock mr-0.5 text-[8.5px]"></i>停留 {{item.stayTime}}{{item.stayUnit}}
+                            <div v-if="item.stayTime" class="text-[9.5px] bg-[#F7F7F9] px-2 py-0.5 rounded text-[#9E9EA6] font-normal tabular-nums shrink-0">
+                                <i class="far fa-clock mr-1 text-[8.5px]"></i>Stay {{item.stayTime}}{{item.stayUnit}}
                             </div>
                         </div>
 
-                        <h3 class="text-[15.5px] font-bold text-[#2A2633] mt-2 leading-[1.35]">{{item.place}}</h3>
-                        <p v-if="item.note" class="text-[12.5px] font-normal text-[#686075] mt-1 whitespace-pre-wrap leading-[1.45]">{{item.note}}</p>
+                        <h3 class="text-[16px] font-bold text-[#282A30] mt-3 leading-[1.45] tracking-[0.04em]">{{item.place}}</h3>
+                        <p v-if="item.note" class="text-[13px] font-normal text-[#6C6E76] mt-1.5 whitespace-pre-wrap leading-[1.72] tracking-[0.03em]">{{item.note}}</p>
                     </div>
                 </div>
 
-                <button @click="openAddModal" class="w-full py-3.5 mt-2 border-2 border-dashed border-[#D3CADF] rounded-[22px] text-[#6F667E] font-bold text-sm">+ 新增行程</button>
-                <div class="text-center pt-5">
-                    <button @click="exportImage" class="text-[10px] text-[#9A91A8] font-bold tracking-widest uppercase"><i class="fas fa-download mr-1"></i>匯出今日行程圖片</button>
+                <button @click="openAddModal" class="w-full py-4 mt-2 border-2 border-dashed border-[#D8D8DF] rounded-[24px] text-[#777780] font-bold">+ 新增行程</button>
+                <div class="text-center pt-6">
+                    <button @click="exportImage" class="text-[10px] text-[#9E9EA6] font-bold tracking-widest uppercase"><i class="fas fa-download mr-1"></i>匯出今日行程圖片</button>
                 </div>
             </div>
 
             <div v-if="activeTab === 'wallet'" class="space-y-5">
-                <div class="bg-gradient-to-br from-[#776C87] to-[#574D66] p-6 rounded-[30px] text-white shadow-xl">
+                <div class="bg-gradient-to-br from-[#9C9CA4] to-[#7B7B84] p-6 rounded-[30px] text-white shadow-xl">
                     <div class="text-center mb-5">
                         <p class="text-[10px] text-white/80 font-bold uppercase tracking-widest">實際支出 (Actual Spent)</p>
                         <h2 class="text-4xl font-black tabular-nums mt-1">¥ {{formatNum(actualSpent)}}</h2>
@@ -154,7 +154,7 @@
                 </div>
 
                 <div class="flex justify-end px-1 -mt-1">
-                    <button @click="openMemberModal" class="text-xs font-bold text-[#686075] hover:text-[#574D66] flex items-center gap-1.5 py-1 px-2 rounded-lg transition-colors">
+                    <button @click="openMemberModal" class="text-xs font-bold text-[#6E6E77] hover:text-[#4F4F57] flex items-center gap-1.5 py-1 px-2 rounded-lg transition-colors">
                         <i class="fas fa-user-friends"></i>
                         <span>旅伴成員</span>
                     </button>
@@ -162,27 +162,27 @@
 
                 <draggable v-model="walletList" item-key="id" handle=".drag-handle" :delay="450" :delay-on-touch-only="true" :touch-start-threshold="8" @end="saveOrder('wallet')" class="space-y-3.5">
                     <template #item="{element}">
-                        <div @click="openWalletModal(element)" class="bill-card bg-white px-3.5 py-4 rounded-2xl border border-[#ECE7F2] shadow-[0_2px_10px_rgba(87,77,102,0.06)] flex items-center gap-3">
+                        <div @click="openWalletModal(element)" class="bill-card bg-white px-3.5 py-4 rounded-2xl border border-[#ECECEF] shadow-[0_2px_10px_rgba(75,77,86,0.055)] flex items-center gap-3">
                             <div class="drag-handle w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0" 
-                                 :class="element.type === '收入' ? 'bg-amber-50/90 text-amber-600' : 'bg-[#F3EFF8] text-[#6E637D]'">
+                                 :class="element.type === '收入' ? 'bg-amber-50/90 text-amber-600' : 'bg-[#F2F2F5] text-[#787882]'">
                                 <i class="text-xs" :class="element.type === '收入' ? 'fas fa-hand-holding-usd' : getCategoryIcon(element.category)"></i>
                             </div>
                             
                             <div class="flex-1 min-w-0">
                                 <div class="flex justify-between items-center gap-2.5">
                                     <div class="min-w-0 flex-1">
-                                        <h4 class="font-bold text-[#2E2B36] text-sm leading-relaxed break-words">{{element.name}}</h4>
+                                        <h4 class="font-bold text-[#2E3036] text-sm leading-relaxed break-words">{{element.name}}</h4>
                                         <div class="flex items-center gap-2 mt-2 min-w-0">
-                                            <span class="text-[11px] text-[#686075] font-semibold shrink-0">{{element.payer || '共同'}}</span>
-                                            <span v-if="element.memo" class="text-[11px] text-[#9A91A8] truncate font-normal">{{element.memo}}</span>
+                                            <span class="text-[11px] text-[#6C6E76] font-semibold shrink-0">{{element.payer || '共同'}}</span>
+                                            <span v-if="element.memo" class="text-[11px] text-[#9E9EA6] truncate font-normal">{{element.memo}}</span>
                                         </div>
                                     </div>
                                     <div class="text-right shrink-0">
-                                        <p class="font-black text-sm leading-none tabular-nums whitespace-nowrap" :class="element.type === '收入' ? 'text-amber-600' : 'text-[#494157]'">
-                                            <span class="text-[10px] mr-0.5 text-[#9A91A8] font-medium">{{element.method === '刷卡' ? '💳' : '💰'}}</span>
+                                        <p class="font-black text-sm leading-none tabular-nums whitespace-nowrap" :class="element.type === '收入' ? 'text-amber-600' : 'text-[#4C4E56]'">
+                                            <span class="text-[10px] mr-0.5 text-[#9E9EA6] font-medium">{{element.method === '刷卡' ? '💳' : '💰'}}</span>
                                             {{element.type === '收入' ? '+' : '-'}} {{element.currency === 'TWD' ? 'NT$' : '¥'}}{{formatNum(element.amount)}}
                                         </p>
-                                        <p v-if="element.currency !== 'TWD'" class="text-[11px] text-[#9A91A8] font-medium mt-2 tabular-nums whitespace-nowrap">NT$ {{formatNum(getTWD(element))}}</p>
+                                        <p v-if="element.currency !== 'TWD'" class="text-[11px] text-[#9E9EA6] font-medium mt-2 tabular-nums whitespace-nowrap">NT$ {{formatNum(getTWD(element))}}</p>
                                     </div>
                                 </div>
                             </div>
@@ -191,7 +191,7 @@
                 </draggable>
 
                 <div class="card-pop p-6 mt-6">
-                    <h3 class="text-center font-black text-[#756C85] text-xs mb-4 tracking-widest uppercase">支出比例分析</h3>
+                    <h3 class="text-center font-black text-[#7B7B84] text-xs mb-4 tracking-widest uppercase">支出比例分析</h3>
                     <canvas id="expenseChart" class="max-w-full mx-auto"></canvas>
                 </div>
 
@@ -200,9 +200,9 @@
 
             <div v-if="activeTab === 'shop'" class="space-y-8 pb-10">
                 <div v-for="cat in ['美妝', '伴手禮', '服飾', '食物', '其他']" :key="cat" class="space-y-3">
-                    <h3 @click="toggleCat(cat)" class="font-black text-[#3D364A] text-sm px-2 flex justify-between items-center cursor-pointer">
+                    <h3 @click="toggleCat(cat)" class="font-black text-[#3B3D44] text-sm px-2 flex justify-between items-center cursor-pointer">
                         <span>{{cat}} ({{getShopItemsByCat(cat).length}})</span>
-                        <i class="fas text-[#9A91A8] text-[10px]" :class="isCollapsed(cat) ? 'fa-chevron-down' : 'fa-chevron-up'"></i>
+                        <i class="fas text-[#9E9EA6] text-[10px]" :class="isCollapsed(cat) ? 'fa-chevron-down' : 'fa-chevron-up'"></i>
                     </h3>
                     
                     <div v-show="!isCollapsed(cat)">
@@ -215,75 +215,75 @@
                             class="grid grid-cols-2 gap-3"
                         >
                             <template #item="{element}">
-                                <div @click="openShopModal(element)" class="shop-card card-pop overflow-hidden border border-[#ECE7F2] flex flex-col cursor-grab active:cursor-grabbing">
+                                <div @click="openShopModal(element)" class="shop-card card-pop overflow-hidden border border-[#ECECEF] flex flex-col cursor-grab active:cursor-grabbing">
                                     <div v-if="element.checked" class="checked-overlay">
                                         <i class="fas fa-check-circle text-white text-2xl"></i>
                                     </div>
                                     
-                                    <div class="aspect-square bg-[#F3EFF8] flex items-center justify-center overflow-hidden">
+                                    <div class="aspect-square bg-[#F2F2F5] flex items-center justify-center overflow-hidden">
                                         <img v-if="element.image" :src="element.image" class="w-full h-full object-cover pointer-events-none">
-                                        <i v-else class="fas fa-shopping-bag text-[#C4BBD1] text-2xl pointer-events-none"></i>
+                                        <i v-else class="fas fa-shopping-bag text-[#C5C5CD] text-2xl pointer-events-none"></i>
                                     </div>
                                     <div class="p-3">
-                                        <h4 class="font-bold text-[#2E2B36] text-xs truncate pointer-events-none">{{element.name}}</h4>
-                                        <p v-if="element.memo" class="text-[10px] text-[#686075] mt-1 truncate font-medium pointer-events-none">{{element.memo}}</p>
+                                        <h4 class="font-bold text-[#2E3036] text-xs truncate pointer-events-none">{{element.name}}</h4>
+                                        <p v-if="element.memo" class="text-[10px] text-[#6C6E76] mt-1 truncate font-medium pointer-events-none">{{element.memo}}</p>
                                     </div>
-                                    <button @click.stop="toggleShopStatus(element)" class="absolute top-2 right-2 w-8 h-8 rounded-full flex items-center justify-center shadow-md bg-white/95 z-20" :class="element.checked ? 'pink-theme text-white' : 'text-[#C4BBD1]'"><i class="fas fa-check text-[10px]"></i></button>
+                                    <button @click.stop="toggleShopStatus(element)" class="absolute top-2 right-2 w-8 h-8 rounded-full flex items-center justify-center shadow-md bg-white/95 z-20" :class="element.checked ? 'pink-theme text-white' : 'text-[#C5C5CD]'"><i class="fas fa-check text-[10px]"></i></button>
                                 </div>
                             </template>
                         </draggable>
                     </div>
                 </div>
-                <button @click="openShopModal()" class="w-full py-4 border-2 border-dashed border-[#D3CADF] rounded-[24px] text-[#6F667E] font-bold">+ 新增待買</button>
+                <button @click="openShopModal()" class="w-full py-4 border-2 border-dashed border-[#D8D8DF] rounded-[24px] text-[#777780] font-bold">+ 新增待買</button>
 
-                <div class="pt-6 border-t border-[#E3DDE9]">
-                    <h3 class="font-black text-[#3D364A] text-sm px-2 mb-4 uppercase tracking-widest">Memo / Links</h3>
+                <div class="pt-6 border-t border-[#E5E5EA]">
+                    <h3 class="font-black text-[#3B3D44] text-sm px-2 mb-4 uppercase tracking-widest">Memo / Links</h3>
                     
                     <draggable v-model="memoList" item-key="id" delay="200" touch-start-threshold="5" @end="saveOrder('memo')" class="space-y-3">
                         <template #item="{element}">
                             <div class="card-pop p-4 flex items-start gap-3 relative cursor-grab active:cursor-grabbing">
                                 <div class="flex-1" @click="openMemoModal(element)">
                                     <img v-if="element.image" :src="element.image" class="w-full rounded-xl mb-3 block pointer-events-none">
-                                    <p class="text-sm text-[#3D364A] whitespace-pre-wrap font-medium pointer-events-none">{{element.text}}</p>
+                                    <p class="text-sm text-[#3B3D44] whitespace-pre-wrap font-medium pointer-events-none">{{element.text}}</p>
                                     <a v-if="element.link" :href="element.link" target="_blank" @click.stop class="text-[11px] pink-text font-bold mt-2 block break-all relative z-30"><i class="fas fa-link mr-1"></i>{{element.link}}</a>
                                 </div>
-                                <button @click.stop="deleteData('memo', element.id)" class="text-[#C4BBD1] hover:text-[#574D66] text-xs shrink-0 relative z-30"><i class="fas fa-times"></i></button>
+                                <button @click.stop="deleteData('memo', element.id)" class="text-[#C5C5CD] hover:text-[#66666E] text-xs shrink-0 relative z-30"><i class="fas fa-times"></i></button>
                             </div>
                         </template>
                     </draggable>
 
-                    <button @click="openMemoModal()" class="w-full py-4 bg-[#EAE5F0] text-[#574D66] rounded-[24px] font-bold mt-4">+ 新增 MEMO</button>
+                    <button @click="openMemoModal()" class="w-full py-4 bg-[#EAEAEF] text-[#5E5E66] rounded-[24px] font-bold mt-4">+ 新增 MEMO</button>
                 </div>
             </div>
         </main>
 
-        <nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white/95 border-t border-[#E8E2EE] flex justify-around py-5 rounded-t-[35px] z-40">
-            <button @click="activeTab = 'plan'" :class="{'active-tab': activeTab === 'plan'}" class="flex flex-col items-center text-[#A59CB3]"><i class="fas fa-calendar-alt text-xl"></i><span class="text-[9px] mt-1 font-black uppercase">Plan</span></button>
-            <button @click="activeTab = 'wallet'" :class="{'active-tab': activeTab === 'wallet'}" class="flex flex-col items-center text-[#A59CB3]"><i class="fas fa-wallet text-xl"></i><span class="text-[9px] mt-1 font-black uppercase">Wallet</span></button>
-            <button @click="activeTab = 'shop'" :class="{'active-tab': activeTab === 'shop'}" class="flex flex-col items-center text-[#A59CB3]"><i class="fas fa-shopping-bag text-xl"></i><span class="text-[9px] mt-1 font-black uppercase">Shop</span></button>
+        <nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white/95 border-t border-[#EAEAEF] flex justify-around py-5 rounded-t-[35px] z-40">
+            <button @click="activeTab = 'plan'" :class="{'active-tab': activeTab === 'plan'}" class="flex flex-col items-center text-[#A8A8B0]"><i class="fas fa-calendar-alt text-xl"></i><span class="text-[9px] mt-1 font-black uppercase">Plan</span></button>
+            <button @click="activeTab = 'wallet'" :class="{'active-tab': activeTab === 'wallet'}" class="flex flex-col items-center text-[#A8A8B0]"><i class="fas fa-wallet text-xl"></i><span class="text-[9px] mt-1 font-black uppercase">Wallet</span></button>
+            <button @click="activeTab = 'shop'" :class="{'active-tab': activeTab === 'shop'}" class="flex flex-col items-center text-[#A8A8B0]"><i class="fas fa-shopping-bag text-xl"></i><span class="text-[9px] mt-1 font-black uppercase">Shop</span></button>
         </nav>
 
         <div v-if="modals.plan" class="fixed inset-0 bg-black/60 z-[60] flex items-end">
             <div class="bg-white w-full rounded-t-[40px] p-8 max-h-[90vh] overflow-y-auto">
-                <div class="flex justify-between mb-8"><h3 class="text-xl font-black text-[#2E2B36]">行程</h3><button @click="modals.plan = false" class="text-[#A59CB3]"><i class="fas fa-times"></i></button></div>
+                <div class="flex justify-between mb-8"><h3 class="text-xl font-black text-[#2E3036]">行程</h3><button @click="modals.plan = false" class="text-[#A8A8B0]"><i class="fas fa-times"></i></button></div>
                 <div class="space-y-6">
                     <div class="flex gap-4">
-                        <div class="flex-1"><label class="block text-xs font-black text-[#686075] mb-2">時間</label><input type="time" v-model="form.plan.time" class="input-round font-bold pink-text text-lg"></div>
-                        <div class="flex-1"><label class="block text-xs font-black text-[#686075] mb-2">地點</label><input v-model="form.plan.place" class="input-round h-[50px]"></div>
+                        <div class="flex-1"><label class="block text-xs font-black text-[#6C6E76] mb-2">時間</label><input type="time" v-model="form.plan.time" class="input-round font-bold pink-text text-lg"></div>
+                        <div class="flex-1"><label class="block text-xs font-black text-[#6C6E76] mb-2">地點</label><input v-model="form.plan.place" class="input-round h-[50px]"></div>
                     </div>
-                    <div class="bg-[#F6F4F9] p-5 rounded-[24px]">
+                    <div class="bg-[#F6F6F8] p-5 rounded-[24px]">
                         <div class="grid grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-xs font-black text-[#686075] mb-2">交通</label>
+                                <label class="block text-xs font-black text-[#6C6E76] mb-2">交通</label>
                                 <div class="flex flex-col gap-1.5 mb-3">
                                     <div class="flex gap-1.5">
                                         <button v-for="t in ['walk','taxi','bus']" :key="t" @click="toggleTransport(t)" 
-                                                :class="form.plan.transitType.includes(t) ? 'pink-theme text-white' : 'bg-white text-[#A59CB3]'" 
+                                                :class="form.plan.transitType.includes(t) ? 'pink-theme text-white' : 'bg-white text-[#A8A8B0]'" 
                                                 class="w-8 h-8 rounded-full flex items-center justify-center text-xs shadow-sm"><i :class="getTransitIcon(t)"></i></button>
                                     </div>
                                     <div class="flex gap-1.5">
                                         <button v-for="t in ['train','ship','other']" :key="t" @click="toggleTransport(t)" 
-                                                :class="form.plan.transitType.includes(t) ? 'pink-theme text-white' : 'bg-white text-[#A59CB3]'" 
+                                                :class="form.plan.transitType.includes(t) ? 'pink-theme text-white' : 'bg-white text-[#A8A8B0]'" 
                                                 class="w-8 h-8 rounded-full flex items-center justify-center text-xs shadow-sm"><i :class="getTransitIcon(t)"></i></button>
                                     </div>
                                 </div>
@@ -293,7 +293,7 @@
                                 </div>
                             </div>
                             <div>
-                                <label class="block text-xs font-black text-[#686075] mb-2">停留</label>
+                                <label class="block text-xs font-black text-[#6C6E76] mb-2">停留</label>
                                 <div class="flex gap-1 mt-16">
                                     <input type="number" v-model="form.plan.stayTime" class="input-round p-2 text-xs w-16 text-center">
                                     <select v-model="form.plan.stayUnit" class="input-round p-2 text-xs"><option value="m">m</option><option value="h">h</option></select>
@@ -301,8 +301,8 @@
                             </div>
                         </div>
                     </div>
-                    <div><label class="block text-xs font-black text-[#686075] mb-2">連結</label><input v-model="form.plan.mapUrl" class="input-round"></div>
-                    <div><label class="block text-xs font-black text-[#686075] mb-2">備註</label><textarea v-model="form.plan.note" class="input-round h-24"></textarea></div>
+                    <div><label class="block text-xs font-black text-[#6C6E76] mb-2">連結</label><input v-model="form.plan.mapUrl" class="input-round"></div>
+                    <div><label class="block text-xs font-black text-[#6C6E76] mb-2">備註</label><textarea v-model="form.plan.note" class="input-round h-24"></textarea></div>
                     <div class="flex gap-3 pt-4">
                         <button v-if="form.plan.id" @click="deleteData('plan', form.plan.id)" class="flex-1 py-4 bg-red-50 text-red-500 rounded-2xl font-bold">刪除</button>
                         <button @click="saveData('plan')" class="flex-[2] py-4 pink-theme text-white rounded-2xl font-black">儲存</button>
@@ -313,17 +313,17 @@
 
         <div v-if="modals.wallet" class="fixed inset-0 bg-black/60 z-[60] flex items-end">
             <div class="bg-white w-full rounded-t-[40px] p-8 pb-12 overflow-y-auto max-h-[90vh]">
-                <div class="flex justify-between mb-6"><h3 class="text-xl font-black text-[#2E2B36]">記帳 💰</h3><button @click="modals.wallet = false" class="text-[#A59CB3]"><i class="fas fa-times"></i></button></div>
+                <div class="flex justify-between mb-6"><h3 class="text-xl font-black text-[#2E3036]">記帳 💰</h3><button @click="modals.wallet = false" class="text-[#A8A8B0]"><i class="fas fa-times"></i></button></div>
                 <div class="space-y-4">
                     <div class="type-toggle">
-                        <button @click="form.wallet.type = '支出'" :class="form.wallet.type === '支出' ? 'active-expense' : 'text-[#686075]'">支出</button>
-                        <button @click="form.wallet.type = '收入'" :class="form.wallet.type === '收入' ? 'active-income' : 'text-[#686075]'">收入/換錢</button>
+                        <button @click="form.wallet.type = '支出'" :class="form.wallet.type === '支出' ? 'active-expense' : 'text-[#6C6E76]'">支出</button>
+                        <button @click="form.wallet.type = '收入'" :class="form.wallet.type === '收入' ? 'active-income' : 'text-[#6C6E76]'">收入/換錢</button>
                     </div>
                     <div class="flex gap-2">
-                        <div class="flex-1"><label class="block text-xs font-black text-[#686075] mb-2">金額</label><input type="number" step="any" v-model="form.wallet.amount" class="input-round font-black text-xl pink-text"></div>
-                        <div class="w-24"><label class="block text-xs font-black text-[#686075] mb-2">幣別</label><select v-model="form.wallet.currency" class="input-round text-xs font-bold"><option value="JPY">JPY</option><option value="TWD">TWD</option></select></div>
+                        <div class="flex-1"><label class="block text-xs font-black text-[#6C6E76] mb-2">金額</label><input type="number" step="any" v-model="form.wallet.amount" class="input-round font-black text-xl pink-text"></div>
+                        <div class="w-24"><label class="block text-xs font-black text-[#6C6E76] mb-2">幣別</label><select v-model="form.wallet.currency" class="input-round text-xs font-bold"><option value="JPY">JPY</option><option value="TWD">TWD</option></select></div>
                     </div>
-                    <div><label class="block text-xs font-black text-[#686075] mb-2">項目</label><input v-model="form.wallet.name" class="input-round"></div>
+                    <div><label class="block text-xs font-black text-[#6C6E76] mb-2">項目</label><input v-model="form.wallet.name" class="input-round"></div>
                     <div class="grid grid-cols-2 gap-3">
                         <select v-model="form.wallet.method" class="input-round text-xs font-bold"><option value="現金">💵 現金</option><option value="刷卡">💳 刷卡</option></select>
                         <select v-model="form.wallet.category" class="input-round text-xs font-bold">
@@ -332,23 +332,23 @@
                     </div>
                     <div>
                         <div class="flex justify-between items-center mb-2">
-                            <label class="text-xs font-black text-[#686075]">旅伴歸屬</label>
-                            <button type="button" @click="openMemberModal" class="text-[11px] font-bold text-[#6E637D]">編輯成員</button>
+                            <label class="text-xs font-black text-[#6C6E76]">旅伴歸屬</label>
+                            <button type="button" @click="openMemberModal" class="text-[11px] font-bold text-[#7B7B84]">編輯成員</button>
                         </div>
-                        <div class="flex flex-wrap gap-2 bg-[#f7f5fa] p-2.5 rounded-2xl border border-[#dfd9e8]">
+                        <div class="flex flex-wrap gap-2 bg-[#f8f8fa] p-2.5 rounded-2xl border border-[#e2e2e7]">
                             <button type="button" v-for="m in walletMemberOptions" :key="m"
                                     @click="form.wallet.payer = m"
-                                    :class="(form.wallet.payer || '共同') === m ? 'bg-[#6E637D] text-white shadow-sm' : 'bg-white text-[#686075] border border-[#E3DDE9]'"
+                                    :class="(form.wallet.payer || '共同') === m ? 'bg-[#93939B] text-white shadow-sm' : 'bg-white text-[#6C6E76] border border-[#E5E5EA]'"
                                     class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all">
                                 {{m}}
                             </button>
                         </div>
                     </div>
                     <div>
-                        <label class="block text-xs font-black text-[#686075] mb-2">類型</label>
+                        <label class="block text-xs font-black text-[#6C6E76] mb-2">類型</label>
                         <select v-model="form.wallet.tag" class="input-round text-xs font-bold"><option value="實際支出">當地實際花費</option><option value="行前支出">行前預支</option></select>
                     </div>
-                    <div><label class="block text-xs font-black text-[#686075] mb-2">備註</label><textarea v-model="form.wallet.memo" class="input-round h-20"></textarea></div>
+                    <div><label class="block text-xs font-black text-[#6C6E76] mb-2">備註</label><textarea v-model="form.wallet.memo" class="input-round h-20"></textarea></div>
                     <div class="flex gap-4 mt-8">
                         <button v-if="form.wallet.id" @click="deleteData('wallet', form.wallet.id)" class="flex-1 py-4 bg-red-50 text-red-500 rounded-2xl font-bold">刪除</button>
                         <button @click="saveData('wallet')" class="flex-[2] py-4 pink-theme text-white rounded-2xl font-black">儲存</button>
@@ -359,11 +359,11 @@
 
         <div v-if="modals.member" class="fixed inset-0 bg-black/60 z-[70] flex items-center justify-center p-6">
             <div class="bg-white w-full rounded-[35px] p-7 shadow-2xl">
-                <h3 class="text-lg font-black text-center mb-2 text-[#2E2B36]">編輯旅伴 👥</h3>
-                <p class="text-[11px] text-[#686075] text-center mb-4">用逗號分隔，總表與快選會照順序顯示</p>
+                <h3 class="text-lg font-black text-center mb-2 text-[#2E3036]">編輯旅伴 👥</h3>
+                <p class="text-[11px] text-[#6C6E76] text-center mb-4">用逗號分隔，總表與快選會照順序顯示</p>
                 <input v-model="tempMembers" placeholder="例如：共同, P, C" class="input-round text-center font-bold">
                 <div class="flex gap-3 mt-6">
-                    <button @click="modals.member = false" class="flex-1 py-3.5 bg-[#F3EFF8] text-[#686075] rounded-2xl font-bold">取消</button>
+                    <button @click="modals.member = false" class="flex-1 py-3.5 bg-[#F2F2F5] text-[#6C6E76] rounded-2xl font-bold">取消</button>
                     <button @click="saveMembers" class="flex-1 py-3.5 pink-theme text-white rounded-2xl font-black">更新</button>
                 </div>
             </div>
@@ -371,11 +371,11 @@
 
         <div v-if="modals.shop" class="fixed inset-0 bg-black/60 z-[60] flex items-end">
             <div class="bg-white w-full rounded-t-[40px] p-8 pb-12 overflow-y-auto max-h-[85vh]">
-                <div class="flex justify-between mb-8"><h3 class="text-xl font-black text-[#2E2B36]">待買 🛍️</h3><button @click="modals.shop = false" class="text-[#A59CB3]"><i class="fas fa-times"></i></button></div>
+                <div class="flex justify-between mb-8"><h3 class="text-xl font-black text-[#2E3036]">待買 🛍️</h3><button @click="modals.shop = false" class="text-[#A8A8B0]"><i class="fas fa-times"></i></button></div>
                 <div class="space-y-4">
                     <div class="flex justify-center">
-                        <label class="w-24 h-24 bg-[#F6F4F9] rounded-2xl border-2 border-dashed border-[#dfd9e8] flex items-center justify-center cursor-pointer overflow-hidden">
-                            <img v-if="form.shop.image" :src="form.shop.image" class="w-full h-full object-cover"><i v-else class="fas fa-camera text-[#C4BBD1]"></i>
+                        <label class="w-24 h-24 bg-[#F6F6F8] rounded-2xl border-2 border-dashed border-[#e2e2e7] flex items-center justify-center cursor-pointer overflow-hidden">
+                            <img v-if="form.shop.image" :src="form.shop.image" class="w-full h-full object-cover"><i v-else class="fas fa-camera text-[#C5C5CD]"></i>
                             <input type="file" @change="handleImageUpload" class="hidden" accept="image/*">
                         </label>
                     </div>
@@ -392,18 +392,18 @@
 
         <div v-if="modals.memo" class="fixed inset-0 bg-black/60 z-[60] flex items-end">
             <div class="bg-white w-full rounded-t-[40px] p-8 pb-12 max-h-[90vh] overflow-y-auto">
-                <h3 class="font-black mb-6 text-lg text-[#2E2B36]">MEMO</h3>
+                <h3 class="font-black mb-6 text-lg text-[#2E3036]">MEMO</h3>
                 <div class="flex justify-center mb-6">
-                    <label class="w-full h-40 bg-[#F6F4F9] rounded-2xl border-2 border-dashed border-[#dfd9e8] flex items-center justify-center cursor-pointer overflow-hidden">
+                    <label class="w-full h-40 bg-[#F6F6F8] rounded-2xl border-2 border-dashed border-[#e2e2e7] flex items-center justify-center cursor-pointer overflow-hidden">
                         <img v-if="form.memo.image" :src="form.memo.image" class="w-full h-full object-contain">
-                        <i v-else class="fas fa-camera text-[#C4BBD1] text-2xl"></i>
+                        <i v-else class="fas fa-camera text-[#C5C5CD] text-2xl"></i>
                         <input type="file" @change="handleMemoImageUpload" class="hidden" accept="image/*">
                     </label>
                 </div>
                 <textarea v-model="form.memo.text" class="input-round text-sm mb-4 font-medium" rows="4" placeholder="輸入筆記..."></textarea>
                 <input v-model="form.memo.link" class="input-round text-xs mb-4 font-medium" placeholder="連結 (選填)">
                 <div class="flex gap-4">
-                    <button @click="modals.memo = false" class="flex-1 py-4 bg-[#F3EFF8] text-[#686075] rounded-2xl font-bold">取消</button>
+                    <button @click="modals.memo = false" class="flex-1 py-4 bg-[#F2F2F5] text-[#6C6E76] rounded-2xl font-bold">取消</button>
                     <button @click="saveData('memo')" class="flex-[2] py-4 pink-theme text-white rounded-2xl font-black">儲存</button>
                 </div>
             </div>
@@ -411,10 +411,10 @@
 
         <div v-if="modals.summary" class="fixed inset-0 bg-black/60 z-[70] flex items-center justify-center p-6">
             <div class="bg-white w-full rounded-[35px] p-8 shadow-2xl">
-                <h3 class="text-lg font-black text-center mb-6 text-[#2E2B36]">今日主題</h3>
+                <h3 class="text-lg font-black text-center mb-6 text-[#2E3036]">今日主題</h3>
                 <input v-model="tempSummary" class="input-round text-center font-bold">
                 <div class="flex gap-3 mt-8">
-                    <button @click="modals.summary = false" class="flex-1 py-4 bg-[#F3EFF8] text-[#686075] rounded-2xl font-bold">取消</button>
+                    <button @click="modals.summary = false" class="flex-1 py-4 bg-[#F2F2F5] text-[#6C6E76] rounded-2xl font-bold">取消</button>
                     <button @click="saveSummary" class="flex-1 py-4 pink-theme text-white rounded-2xl font-black">儲存</button>
                 </div>
             </div>
@@ -592,14 +592,14 @@
                         return { label: cat, value: amount };
                     });
                     chartData.sort((a, b) => b.value - a.value);
-                    const colorMap = { '食物': '#6E637D', '購物': '#A69BB8', '交通': '#6A8885', '住宿': '#C5BDD1', '其他': '#898099' };
+                    const colorMap = { '食物': '#B79C8A', '購物': '#C29DA3', '交通': '#8FA3A3', '住宿': '#93939B', '其他': '#C7B99B' };
                     this.chart = new Chart(ctx, {
                         type: 'doughnut',
                         data: {
                             labels: chartData.map(d => `${d.label} ¥${this.formatNum(d.value)}`),
                             datasets: [{ data: chartData.map(d => d.value), backgroundColor: chartData.map(d => colorMap[d.label]), borderWidth: 0 }]
                         },
-                        options: { plugins: { legend: { display: true, position: 'bottom', labels: { padding: 20, usePointStyle: true, color: '#564D66', font: { size: 11, weight: 'bold' } } } }, cutout: '65%' }
+                        options: { plugins: { legend: { display: true, position: 'bottom', labels: { padding: 20, usePointStyle: true, color: '#5E5E66', font: { size: 11, weight: 'bold' } } } }, cutout: '65%' }
                     });
                 },
 
@@ -690,7 +690,7 @@
                     try {
                         html2canvas(el, { 
                             useCORS: true, 
-                            backgroundColor: "#f6f4f9", 
+                            backgroundColor: "#f5f5f7", 
                             scale: 2,
                             y: 0,
                             height: el.scrollHeight,
